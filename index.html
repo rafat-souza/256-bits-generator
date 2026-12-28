@@ -18,8 +18,8 @@
       ></textarea>
 
       <div class="actions">
-        <button id="flip" type="button">Flip again</button>
-        <button id="copy" type="button">Copy</button>
+        <button id="flip" type="button">Generate</button>
+        <button id="copy" type="button" disabled>Copy</button>
       </div>
 
       <p id="count" class="count"></p>
@@ -32,6 +32,7 @@
       const btnCopy = document.getElementById("copy");
 
       function adjustHeight() {
+        if (!resultEl.value) return;
         resultEl.style.height = "auto";
         resultEl.style.height = resultEl.scrollHeight + "px";
       }
@@ -58,11 +59,13 @@
 
         resultEl.value = bits;
         countEl.textContent = "0: " + zeros + " | 1: " + ones;
+        btnCopy.disabled = false;
         btnCopy.textContent = "Copy";
         adjustHeight();
       }
 
       function copyResult() {
+        if (!resultEl.value) return;
         resultEl.focus();
         resultEl.select();
         resultEl.setSelectionRange(0, resultEl.value.length);
@@ -73,8 +76,6 @@
       btnFlip.addEventListener("click", flipCoin);
       btnCopy.addEventListener("click", copyResult);
       window.addEventListener("resize", adjustHeight);
-
-      flipCoin();
     </script>
   </body>
 </html>
