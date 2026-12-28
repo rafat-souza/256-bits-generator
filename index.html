@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>256 Coin Flips</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>256 Coin Flips</h1>
+
+      <textarea
+        id="result"
+        readonly
+        aria-label="Result of the 256 coin flips"
+        spellcheck="false"
+      ></textarea>
+
+      <div class="actions">
+        <button id="flip" type="button">Flip again</button>
+        <button id="copy" type="button">Copy</button>
+      </div>
+
+      <p id="count" class="count"></p>
+    </main>
+
+    <script>
+      const resultEl = document.getElementById("result");
+      const countEl = document.getElementById("count");
+      const btnFlip = document.getElementById("flip");
+      const btnCopy = document.getElementById("copy");
+
+      function adjustHeight() {
+        resultEl.style.height = "auto";
+        resultEl.style.height = resultEl.scrollHeight + "px";
+      }
+
+      function flipCoin() {
+        const bytes = new Uint8Array(32);
+        crypto.getRandomValues(bytes);
+
+        let bits = "";
+        let zeros = 0;
+        let ones = 0;
+
+        for (let i = 0; i < bytes.length; i++) {
+          for (let b = 7; b >= 0; b--) {
+            const bit = (bytes[i] >> b) & 1;
+            bits += bit;
+            if (bit === 0) {
+              zeros++;
+            } else {
+              ones++;
+            }
+          }
+        }
+
+        resultEl.value = bits;
+        countEl.textContent = "0: " + zeros + " | 1: " + ones;
+        btnCopy.textContent = "Copy";
+        adjustHeight();
+      }
+
+      function copyResult() {
+        resultEl.focus();
+        resultEl.select();
+        resultEl.setSelectionRange(0, resultEl.value.length);
+        document.execCommand("copy");
+        btnCopy.textContent = "Copied";
+      }
+
+      btnFlip.addEventListener("click", flipCoin);
+      btnCopy.addEventListener("click", copyResult);
+      window.addEventListener("resize", adjustHeight);
+
+      flipCoin();
+    </script>
+  </body>
+</html>
